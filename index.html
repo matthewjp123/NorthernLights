@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northern Lights: Cirque &amp; Canine Spectacular</title>
+<meta name="description" content="Northern Lights is a glowing family spectacular of cirque stunts, incredible canine routines, Vegas style magic and cutting edge LED displays. Touring Ontario in 2027.">
+<meta property="og:title" content="Northern Lights: Cirque &amp; Canine Spectacular">
+<meta property="og:description" content="Cirque stunts, incredible canine routines, Vegas style magic and cutting edge LED displays. Touring Ontario in 2027.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/banner.jpg">
+<link rel="icon" type="image/png" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a glowing winter night at the theatre, joyful and grand
+   IDEA: an aurora lit marquee; every section is a pane of night sky
+   PICTURE: the logo and live reel lead, then real show photography
+   COLOUR and TYPE: midnight ground, aurora green and violet light, logo gold; Cinzel + Nunito Sans
+   LAYOUT: DDM flow: hero, reel, press, experience, shows, praise, gallery, contact */
+:root{color-scheme:dark;--bg:#060a1c;--bg2:#0c1230;--card:#101838;--ink:#eef3ff;--soft:#b8c3e6;--green:#5cf2a6;--teal:#3fd3ff;--violet:#a66bff;--gold:#f6c54a;--gold2:#ffe39a;--line:rgba(140,170,255,.18)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.08;margin:0;text-wrap:balance}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(56px,8vw,104px) 0;position:relative}
+.gold{background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#c98a1c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 28px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;letter-spacing:.02em;transition:transform .2s,box-shadow .2s;border:0;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.show a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.btn-main{background:linear-gradient(90deg,var(--green),var(--teal));color:#04122a;box-shadow:0 0 28px rgba(92,242,166,.45)}
+.btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1700;box-shadow:0 0 26px rgba(246,197,74,.4)}
+.btn-ghost{border:2px solid var(--soft);color:var(--ink);background:rgba(255,255,255,.04)}
+.btn[aria-disabled=true]{background:rgba(255,255,255,.08);color:var(--soft);box-shadow:none;cursor:default;transform:none}
+.head{text-align:center;margin-bottom:clamp(32px,5vw,52px)}
+.head h2{font-size:clamp(32px,5vw,50px)}
+.head p{color:var(--soft);max-width:640px;margin:14px auto 0;font-size:18px}
+
+/* aurora glow used behind sections */
+.aurora{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.aurora::before,.aurora::after{content:"";position:absolute;width:70vw;height:40vw;border-radius:50%;filter:blur(90px);opacity:.35;animation:drift 18s ease-in-out infinite alternate}
+.aurora::before{background:var(--green);top:-18vw;left:-10vw}
+.aurora::after{background:var(--violet);top:-12vw;right:-15vw;animation-delay:-9s}
+@keyframes drift{to{transform:translate(8vw,4vw) scale(1.15)}}
+.band>.wrap{position:relative;z-index:1}
+
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+header.solid{background:rgba(6,10,28,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.nav img{height:56px;width:auto}
+.nav nav{display:flex;align-items:center;gap:28px}
+.nav nav a:not(.btn){text-decoration:none;font-weight:800;font-size:15px;color:var(--soft)}
+.nav nav a:not(.btn):hover{color:var(--green)}
+.nav .btn{min-height:42px;padding:0 22px;font-size:15px}
+.menu{display:none;background:none;border:0;color:var(--ink);width:44px;height:44px;cursor:pointer}
+@media(max-width:820px){.nav nav{display:none;position:absolute;top:74px;left:0;right:0;flex-direction:column;gap:6px;padding:16px;background:rgba(6,10,28,.97);border-bottom:1px solid var(--line)}.nav nav.open{display:flex}.nav nav a:not(.btn){padding:10px}.menu{display:block}}
+
+/* hero */
+.hero{position:relative;padding:120px 0 72px;text-align:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url(images/hero-stage.jpg) right center/cover;opacity:.45}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,10,28,.55),rgba(6,10,28,.75) 60%,var(--bg))}
+.hero .wrap{position:relative;z-index:1}
+.hero-logo{width:clamp(220px,30vw,340px);margin:0 auto 18px;filter:drop-shadow(0 0 40px rgba(92,242,166,.45))}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:22px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;font-weight:800;font-size:14px;border:1.5px solid rgba(92,242,166,.6);background:rgba(92,242,166,.1)}
+.pill.v{border-color:rgba(166,107,255,.7);background:rgba(166,107,255,.14)}
+.hero h1{font-size:clamp(30px,5vw,56px);max-width:960px;margin:0 auto;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.hero p.lede{font-size:clamp(17px,2vw,21px);color:var(--soft);max-width:720px;margin:20px auto 0}
+.ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:30px}
+
+/* reel */
+.reel{max-width:960px;margin:44px auto 0;border-radius:22px;overflow:hidden;position:relative;aspect-ratio:16/9;background:#000;border:2px solid rgba(246,197,74,.6);box-shadow:0 0 70px rgba(92,242,166,.3),0 0 0 6px rgba(166,107,255,.12)}
+.reel button{all:unset;cursor:pointer;position:absolute;inset:0;display:block}
+.reel button img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.reel button:hover img{transform:scale(1.03)}
+.play{position:absolute;left:22px;bottom:22px;z-index:1;width:72px;height:72px;border-radius:50%;background:rgba(6,10,28,.6);border:3px solid var(--gold);display:grid;place-items:center;box-shadow:0 0 40px rgba(246,197,74,.6);transition:transform .25s}
+.reel button:hover .play{transform:scale(1.1)}
+.play svg{width:28px;margin-left:6px;fill:var(--gold)}
+.reel-label{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 44px 110px;font-size:19px;font-weight:800;background:linear-gradient(transparent,rgba(0,0,0,.75));text-align:left}
+.reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:600px){.reel-label{display:none}.play{width:52px;height:52px;left:12px;bottom:12px}.play svg{width:20px}}
+.reel-link{display:inline-block;margin-top:12px;color:var(--soft);font-size:14px}
+
+/* press marquee */
+.press{background:#fff;color:#0c1230;padding:26px 0;border-block:4px solid var(--violet)}
+.press p{text-align:center;font-family:Cinzel,serif;font-weight:900;font-size:18px;margin:0 0 16px;color:#3b1d7a}
+/* Logo slider: driven by smooth scrolling (no sliding strip), so phones never drop logos */
+.marquee{overflow-x:hidden;overscroll-behavior-x:contain;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;width:max-content}
+.set{display:flex;flex:none}
+.set div{flex:none;width:170px;height:56px;display:grid;place-items:center;padding:0 20px;margin-right:40px}
+.track img{max-height:48px;width:auto;object-fit:contain}
+
+/* experience */
+.exp{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+@media(max-width:1000px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid4{grid-template-columns:minmax(0,1fr)}}
+.feat{background:var(--card);border:1.5px solid var(--line);border-radius:24px;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
+.feat:hover{transform:translateY(-6px);border-color:var(--green);box-shadow:0 18px 50px rgba(92,242,166,.18)}
+.feat img{aspect-ratio:4/5;width:100%;object-fit:cover}
+.feat div{padding:20px 22px 24px}
+.feat h3{font-size:21px;color:var(--gold2)}
+.feat p{margin:8px 0 0;color:var(--soft);font-size:15.5px}
+
+/* shows */
+.next{background:linear-gradient(135deg,rgba(92,242,166,.16),rgba(166,107,255,.2));border:2px solid rgba(246,197,74,.55);border-radius:30px;padding:clamp(26px,4vw,48px);text-align:center;margin-bottom:40px;box-shadow:0 0 60px rgba(166,107,255,.2)}
+.next small{display:inline-block;font-weight:800;color:#04122a;background:var(--green);padding:5px 14px;border-radius:999px;font-size:13px}
+.next h3{font-size:clamp(30px,5vw,48px);margin-top:16px}
+.next .when{font-size:clamp(18px,2.4vw,24px);font-weight:800;color:var(--gold2);margin-top:8px}
+.next .venue{color:var(--soft);margin-top:2px}
+.count{display:flex;justify-content:center;gap:clamp(8px,2vw,20px);margin:26px 0}
+.count div{width:clamp(64px,12vw,92px);padding:12px 0;border-radius:16px;background:rgba(6,10,28,.7);border:1.5px solid rgba(92,242,166,.5)}
+.count b{display:block;font-family:Cinzel,serif;font-size:clamp(24px,4vw,38px);font-variant-numeric:tabular-nums}
+.count span{font-size:13px;color:var(--soft);font-weight:800}
+.shows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(max-width:1000px){.shows{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.shows{grid-template-columns:minmax(0,1fr)}}
+.show{background:var(--card);border:1.5px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,border-color .3s}
+.show:hover{transform:translateY(-5px);border-color:var(--gold)}
+.show .top{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;background:linear-gradient(120deg,#123a5c,#3b2273)}
+.show .date{font-family:Cinzel,serif;font-weight:900;font-size:30px;color:var(--gold2);line-height:1}
+.show .yr{font-size:13px;font-weight:800;color:var(--soft);margin-top:4px}
+.show .time{white-space:nowrap;font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px;background:rgba(92,242,166,.16);color:var(--green)}
+.show .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.show h3{font-size:22px}
+.show .v{color:var(--soft);font-size:15px}
+.show .d{color:var(--soft);font-size:14px;margin-bottom:12px}
+.show .btn{margin-top:auto;width:100%}
+
+/* testimonial */
+.quote{background:linear-gradient(90deg,#0f3b3a,#24155a);border-block:3px solid var(--gold);text-align:center}
+.quote blockquote{margin:0 auto;max-width:880px;font-family:Cinzel,serif;font-weight:800;font-size:clamp(24px,3.6vw,38px);line-height:1.25}
+.quote cite{display:block;margin-top:20px;font-style:normal;font-weight:800;color:var(--green);font-size:17px}
+.stars{color:var(--gold);font-size:22px;letter-spacing:6px;margin-bottom:16px}
+
+/* gallery slider */
+.slider{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.slider::-webkit-scrollbar{display:none}
+.slide{flex:0 0 clamp(240px,30vw,340px);scroll-snap-align:start;border-radius:22px;overflow:hidden;border:1.5px solid var(--line)}
+.slide img{width:100%;aspect-ratio:9/15;object-fit:cover}
+.slide.wide{flex-basis:clamp(300px,70vw,860px)}
+.slide.wide img{aspect-ratio:auto;height:100%;object-fit:cover}
+.arrows{display:flex;justify-content:center;gap:14px;margin-top:22px}
+.arrows button{width:52px;height:52px;border-radius:50%;border:2px solid var(--gold);background:transparent;color:var(--gold);font-size:22px;cursor:pointer}
+.arrows button:hover{background:rgba(246,197,74,.15)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:820px;margin:0 auto}
+@media(max-width:620px){.contact{grid-template-columns:minmax(0,1fr)}}
+.contact a{display:flex;gap:16px;align-items:center;padding:22px;border-radius:20px;background:var(--card);border:1.5px solid var(--line);text-decoration:none}
+.contact a:hover{border-color:var(--green)}
+.contact svg{flex:none;width:28px;height:28px;stroke:var(--green)}
+.contact small{display:block;color:var(--soft);font-weight:800;font-size:13px}
+.contact b{font-size:18px;overflow-wrap:anywhere}
+
+/* final cta */
+.final{text-align:center;overflow:hidden}
+.final .banner{max-width:1000px;margin:0 auto 34px;border-radius:24px;overflow:hidden;border:2px solid rgba(246,197,74,.5)}
+.final h2{font-size:clamp(34px,6vw,64px)}
+.final p{color:var(--soft);font-size:20px;margin:14px 0 28px}
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--soft);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+footer img{height:72px;width:auto}
+footer nav{display:flex;flex-wrap:wrap;gap:20px}
+footer nav a{text-decoration:none;font-weight:800}
+footer nav a:hover{color:var(--green)}
+.copy{text-align:center;font-size:13px;margin-top:24px;opacity:.7}
+
+/* sticky mobile ticket bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(6,10,28,.95);border-top:1.5px solid rgba(92,242,166,.4);backdrop-filter:blur(10px);transform:translateY(100%);transition:transform .3s}
+.bar.show-bar{transform:none}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.bar b{display:block;font-size:15px}.bar span{font-size:13px;color:var(--gold2)}
+.bar .btn{min-height:44px;padding:0 20px;font-size:15px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#"><img src="images/logo.png" alt="Northern Lights: Cirque and Canine Spectacular"></a>
+    <button class="menu" id="menu" aria-label="Toggle menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <nav id="navlinks">
+      <a href="#shows">Tickets</a>
+      <a href="#experience">The Show</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-main" href="#shows">Get Tickets</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="aurora"></div>
+  <div class="wrap">
+    <img class="hero-logo" src="images/logo.png" alt="Northern Lights: Cirque and Canine Spectacular logo">
+    <div class="pills">
+      <span class="pill">Touring Ontario</span>
+      <span class="pill v">Winter Tour 2027</span>
+    </div>
+    <h1>Cirque Stunts, <span class="gold">Incredible Canines</span> &amp; Vegas Style Magic Under the Northern Lights</h1>
+    <p class="lede">A glowing family spectacular of daring acrobatics, dazzling LED artistry, grand illusions and the most talented dogs you will ever see on stage.</p>
+    <div class="ctas">
+      <a class="btn btn-main" href="#shows">Get My Tickets</a>
+      <a class="btn btn-ghost" href="#experience">Meet the Show</a>
+    </div>
+    <div class="reel" id="reel">
+      <button id="playReel" aria-label="Play the Northern Lights show reel">
+        <img src="images/reel-thumbnail.jpg" alt="Northern Lights show reel">
+        <span class="play"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span>
+        <span class="reel-label">Watch the show reel</span>
+      </button>
+    </div>
+    <a class="reel-link" href="https://vimeo.com/1250778469" target="_blank" rel="noopener">Trouble playing? Watch it on Vimeo</a>
+  </div>
+</section>
+
+<section class="press" aria-label="As seen on">
+  <p>As Seen On &amp; Starring At</p>
+  <div class="marquee"><div class="track" id="track"></div></div>
+</section>
+
+<section class="band exp" id="experience">
+  <div class="aurora"></div>
+  <div class="wrap">
+    <div class="head">
+      <h2>What You'll <span class="gold">Experience</span></h2>
+      <p>Four worlds of wonder in one unforgettable night out for the whole family.</p>
+    </div>
+    <div class="grid4">
+      <article class="feat"><img src="images/canine-routines.jpg" alt="A dog leaping through glowing hoops held by a performer"><div><h3>Incredible Canine Routines</h3><p>Leaps, spins and hoop dives from our amazing four legged stars.</p></div></article>
+      <article class="feat"><img src="images/cirque-stunts.jpg" alt="An acrobat in a backbend firing a bow and arrow with her feet"><div><h3>Cirque Style Stunts</h3><p>Jaw dropping balance, strength and flexibility, performed live.</p></div></article>
+      <article class="feat"><img src="images/vegas-magic.jpg" alt="A magician presenting an illusion box with an assistant on top"><div><h3>Vegas Style Magic</h3><p>Grand illusions and impossible moments that leave the crowd gasping.</p></div></article>
+      <article class="feat"><img src="images/led-displays.jpg" alt="Performers spinning glowing LED fans"><div><h3>Cutting Edge LED Displays</h3><p>Glowing fans, light up costumes and a sky full of aurora colour.</p></div></article>
+    </div>
+    <div class="ctas"><a class="btn btn-gold" href="#shows">Get My Tickets</a></div>
+  </div>
+</section>
+
+<section class="band" id="shows">
+  <div class="wrap">
+    <div class="head">
+      <h2>Upcoming <span class="gold">Shows</span></h2>
+      <p>The Northern Lights tour is coming to a theatre near you. Grab your seats before they're gone!</p>
+    </div>
+    <div class="next" id="next"></div>
+    <div class="shows" id="showGrid"></div>
+  </div>
+</section>
+
+<section class="band quote">
+  <div class="wrap">
+    <div class="stars" aria-hidden="true">★★★★★</div>
+    <blockquote>“The unforgettable performances and joyful energy created a magical experience for everyone.”</blockquote>
+    <cite>Riverview Arts Centre</cite>
+  </div>
+</section>
+
+<section class="band" id="gallery">
+  <div class="wrap">
+    <div class="head"><h2>Moments from the <span class="gold">Show</span></h2></div>
+    <div class="slider" id="slider" tabindex="0" aria-label="Show photo gallery">
+      <figure class="slide" style="margin:0"><img src="images/gallery-acro.jpg" alt="Acrobat flexing while balanced on her partner under a green aurora" loading="lazy"></figure>
+      <figure class="slide" style="margin:0"><img src="images/gallery-dogs.jpg" alt="A trainer dancing with three excited golden dogs" loading="lazy"></figure>
+      <figure class="slide" style="margin:0"><img src="images/gallery-led-wings.jpg" alt="Performer with glowing LED wings and a light up gown" loading="lazy"></figure>
+      <figure class="slide" style="margin:0"><img src="images/gallery-illusion.jpg" alt="Magician inside an illusion box at the Saskatoon Ex" loading="lazy"></figure>
+    </div>
+    <div class="arrows"><button id="prev" aria-label="Previous photo">‹</button><button id="nextBtn" aria-label="Next photo">›</button></div>
+  </div>
+</section>
+
+<section class="band" id="contact" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="head">
+      <h2>Questions or want to <span class="gold">book</span> the show?</h2>
+      <p>We'd love to hear from you. We respond within 24 hours.</p>
+    </div>
+    <div class="contact">
+      <a href="tel:+19054390871"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span><small>Call us</small><b>(905) 439&#8209;0871</b></span></a>
+      <a href="mailto:woof@caninecircusshow.com"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span><small>Email us</small><b>woof@caninecircusshow.com</b></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band final">
+  <div class="aurora"></div>
+  <div class="wrap">
+    <div class="banner"><img src="images/banner.jpg" alt="Northern Lights: Cirque and Canine Spectacular banner with a dog leaping through hoops" loading="lazy"></div>
+    <h2>Light Up Your <span class="gold">Winter</span></h2>
+    <p>Seats are limited. Don't miss this show!</p>
+    <a class="btn btn-main" href="#shows">Get Tickets Now</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="images/logo.png" alt="Northern Lights">
+    <nav><a href="#shows">Tickets</a><a href="#experience">The Show</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
+    <div><a href="tel:+19054390871" style="text-decoration:none">(905) 439&#8209;0871</a><br><a href="mailto:woof@caninecircusshow.com" style="text-decoration:none">woof@caninecircusshow.com</a></div>
+  </div>
+  <p class="copy">© 2026 Northern Lights: Cirque &amp; Canine Spectacular. Presented by Canine Circus. All rights reserved.</p>
+</footer>
+
+<div class="bar" id="bar"><div class="wrap"><div><b id="barCity"></b><span id="barDate"></span></div><a class="btn btn-main" id="barBtn" href="#shows">Buy Tickets</a></div></div>
+
+<script>
+{
+  const SHOWS = [
+    {city:"Lindsay, ON", venue:"Flato Academy Theatre", start:"2027-02-26T19:00:00-05:00", url:"https://www.flatoacademytheatre.com/whats-on/northern-lights?rq=Northern%20lights"},
+    {city:"Orillia, ON", venue:"Orillia Opera House", start:"2027-02-27T19:00:00-05:00", url:"https://secure1.tixhub.com/orillia-oh/online/b_otix.asp?cboPerformances=6411&cboEvent=2586&width=#"},
+    {city:"Stirling, ON", venue:"Venue details coming soon", start:"2027-02-28T19:00:00-05:00", url:""},
+    {city:"Peterborough, ON", venue:"Market Hall", start:"2027-03-06T15:00:00-05:00", url:"https://tixr.com/groups/markethall/northernlights", tag:"Matinee"},
+    {city:"Peterborough, ON", venue:"Market Hall", start:"2027-03-06T19:00:00-05:00", url:"https://www.tixr.com/groups/markethall/events/canine-circus-presents-northern-lights-215643", tag:"Evening"}
+  ];
+  const LOGOS = ["68edc8626d717d71bb3397c9","68c88763b376d9a57f07cf1b","68c885e14f724ea84c4dc54a","68c885e1440460d89483fe5f","68c884dc8dc23149c55759f7","68c8832d5746f98a521455eb","68c8832d440460833383ae3e","68c8832d06223afd1f41eb40","68c8832d440460577e83ae3f","68c8832d5746f95e3d145626","68c8832db376d92d6f05cc9f","68c8832db376d9a0bf05cca3","68c8832db376d9080405cc9a","68c8832db376d90e9205cc9b"];
+  const CDN = "https://assets.cdn.filesafe.space/uiVrilikew9rdr3CEGI6/media/";
+  const tz = {timeZone:"America/Toronto"};
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const fmt = (d,o) => d.toLocaleString("en-US",{...tz,...o});
+  const ticketBtn = (s, cls) => s.url
+    ? `<a class="btn ${cls}" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Get Tickets</a>`
+    : `<span class="btn ${cls}" aria-disabled="true">Tickets Coming Soon</span>`;
+
+  // logos (set duplicated for a seamless loop)
+  const logoSet = LOGOS.map(id => `<div><img src="${CDN}${id}.png" alt="Press and venue logo" loading="lazy" onerror="this.parentNode.style.display='none'"></div>`).join("");
+  document.getElementById("track").innerHTML = `<div class="set">${logoSet}</div><div class="set" aria-hidden="true">${logoSet}</div>`;
+
+  // Endless logo loop by nudging the scroll position every frame (same fix as the PAS Magic site)
+  (() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const m = document.querySelector(".marquee"), tr = document.getElementById("track");
+    const speed = matchMedia("(max-width:900px),(hover:none)").matches ? 38 : 45;
+    let pos = 0, last = 0, paused = false, onScreen = true;
+    m.addEventListener("mouseenter", () => { paused = true; });
+    m.addEventListener("mouseleave", () => { paused = false; last = 0; });
+    if ("IntersectionObserver" in window) { const io = new IntersectionObserver(e => { onScreen = e[0].isIntersecting; last = 0; }); io.observe(m); }
+    const step = ts => {
+      if (!paused && onScreen && !document.hidden) {
+        if (last) pos += speed * Math.min(50, ts - last) / 1000;
+        last = ts;
+        const w = tr.firstElementChild.getBoundingClientRect().width;
+        if (w > 0 && pos >= w) pos -= w;
+        m.scrollLeft = pos;
+      } else last = 0;
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  })();
+
+  // show cards
+  document.getElementById("showGrid").innerHTML = SHOWS.map(s => {
+    const d = new Date(s.start);
+    return `<article class="show">
+      <div class="top"><div><div class="date">${esc(fmt(d,{month:"short"}).toUpperCase().replace(".",""))} ${esc(fmt(d,{day:"numeric"}))}</div><div class="yr">${esc(fmt(d,{year:"numeric"}))}${s.tag?" · "+esc(s.tag):""}</div></div>
+      <span class="time">${esc(fmt(d,{hour:"numeric",minute:"2-digit"}).toUpperCase())}</span></div>
+      <div class="body"><h3>${esc(s.city)}</h3><div class="v">${esc(s.venue)}</div>
+      <div class="d">${esc(fmt(d,{weekday:"long",month:"long",day:"numeric",year:"numeric"}))}</div>
+      ${ticketBtn(s,"btn-main")}</div></article>`;
+  }).join("");
+
+  // next show + countdown
+  const now = Date.now();
+  const nextShow = SHOWS.find(s => new Date(s.start).getTime() > now) || SHOWS[SHOWS.length-1];
+  const nd = new Date(nextShow.start);
+  const nextEl = document.getElementById("next");
+  nextEl.innerHTML = `<small>Next Show</small><h3>${esc(nextShow.city)}</h3>
+    <div class="when">${esc(fmt(nd,{weekday:"long",month:"long",day:"numeric",year:"numeric"}))} · ${esc(fmt(nd,{hour:"numeric",minute:"2-digit"}).toUpperCase())}</div>
+    <div class="venue">${esc(nextShow.venue)}</div>
+    <div class="count" aria-live="off"><div><b id="cd-d">00</b><span>Days</span></div><div><b id="cd-h">00</b><span>Hours</span></div><div><b id="cd-m">00</b><span>Minutes</span></div><div><b id="cd-s">00</b><span>Seconds</span></div></div>
+    ${ticketBtn(nextShow,"btn-gold")}`;
+  const pad = n => String(n).padStart(2,"0");
+  const tick = () => {
+    let t = Math.max(0, Math.floor((nd.getTime() - Date.now())/1000));
+    document.getElementById("cd-d").textContent = pad(Math.floor(t/86400)); t %= 86400;
+    document.getElementById("cd-h").textContent = pad(Math.floor(t/3600)); t %= 3600;
+    document.getElementById("cd-m").textContent = pad(Math.floor(t/60));
+    document.getElementById("cd-s").textContent = pad(t%60);
+  };
+  tick(); setInterval(tick, 1000);
+
+  // sticky ticket bar
+  document.getElementById("barCity").textContent = nextShow.city;
+  document.getElementById("barDate").textContent = fmt(nd,{weekday:"long",month:"long",day:"numeric",year:"numeric"});
+  const barBtn = document.getElementById("barBtn");
+  if (nextShow.url) { barBtn.href = nextShow.url; barBtn.target = "_blank"; barBtn.rel = "noopener noreferrer"; }
+  const header = document.getElementById("top"), bar = document.getElementById("bar");
+  const onScroll = () => {
+    header.classList.toggle("solid", scrollY > 40);
+    bar.classList.toggle("show-bar", scrollY > innerHeight * 0.9);
+  };
+  addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  // mobile menu
+  const menu = document.getElementById("menu"), links = document.getElementById("navlinks");
+  menu.addEventListener("click", () => { const o = links.classList.toggle("open"); menu.setAttribute("aria-expanded", o); });
+  links.addEventListener("click", e => { if (e.target.closest("a")) { links.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); } });
+
+  // Vimeo reel: thumbnail first, player on click
+  document.getElementById("playReel").addEventListener("click", () => {
+    const f = document.createElement("iframe");
+    f.src = "https://player.vimeo.com/video/1250778469?autoplay=1&title=0&byline=0&portrait=0";
+    f.allow = "autoplay; fullscreen; picture-in-picture";
+    f.allowFullscreen = true;
+    f.title = "Northern Lights show reel";
+    document.getElementById("reel").replaceChildren(f);
+  });
+
+  // gallery slider
+  const slider = document.getElementById("slider");
+  const step = dir => { const s = slider.querySelector(".slide"); slider.scrollBy({left: dir * (s.offsetWidth + 18), behavior: "smooth"}); };
+  document.getElementById("prev").addEventListener("click", () => step(-1));
+  document.getElementById("nextBtn").addEventListener("click", () => step(1));
+  slider.addEventListener("keydown", e => { if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
+}
+</script>
+</body>
+</html>
